@@ -40,6 +40,17 @@ async function loadFonts() {
   }
 }
 
+function testDynamicPage() {
+  if (!document.URL.includes('/dynamic/')) {
+    return;
+  }
+
+  const h2 = document.createElement('h2');
+  const text = document.URL.substring(document.URL.lastIndexOf('/'));
+  h2.textContent = `Dynamic Page for URL: ${text}`;
+  document.body.prepend(h2);
+}
+
 /**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
@@ -65,6 +76,7 @@ function buildAutoBlocks(main) {
     }
 
     buildHeroBlock(main);
+    testDynamicPage();
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
